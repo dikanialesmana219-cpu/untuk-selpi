@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat untuk Selpi ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="container">
+    <h1>Untuk Selpi ❤️</h1>
+    <p class="subtitle">Ada sesuatu yang pengin aku sampaikan...</p>
+
+    <button class="envelope" id="envelope" onclick="openLetter()">
+        💌
+    </button>
+
+    <p class="hint" id="hint">
+        Klik amplopnya untuk membuka surat
+    </p>
+
+    <section class="letter" id="letter">
+
+        <h2>Buat Selpi, yang Jauh di Sana ❤️</h2>
+
+        <p>Haii, Selpi...</p>
+
+        <p>
+        Awalnya nggak pernah kepikiran kalau kenal seseorang dari game online bisa sampai bikin aku punya perasaan seperti ini.
+        </p>
+
+        <p>
+        Awalnya kita cuma main bareng, bercanda, ngobrol biasa. Tapi lama-lama ada sesuatu yang beda. Apalagi waktu kita masih sering teleponan. Entah kenapa, ngobrol sama kamu rasanya nyaman banget. Bahkan hal-hal kecil yang kita obrolin pun bisa bikin aku senang.
+        </p>
+
+        <p>
+        Jujur, aku kangen masa-masa itu. Masa ketika kita bisa ngobrol lama tanpa kehabisan bahan pembicaraan, ketawa bareng, dan saling cerita tentang hal-hal random.
+        </p>
+
+        <p>
+        Memang kita jauh. Aku di sini dan kamu di Banten. Kita juga belum pernah bertemu secara langsung. Tapi ternyata, jarak nggak selalu menghalangi seseorang buat punya tempat tersendiri di hati orang lain.
+        </p>
+
+        <p>
+        Aku nggak tahu kamu masih punya perasaan yang sama atau nggak. Aku juga nggak mau maksa kamu buat merasakan hal yang sama seperti aku.
+        </p>
+
+        <p>
+        Tapi kali ini aku mau jujur, kalau sebenarnya aku suka sama kamu. Aku pengin kita bisa lebih dari sekadar teman yang kenal lewat game.
+        </p>
+
+        <p>Jadi, aku mau tanya satu hal...</p>
+
+        <div class="question">
+            Selpi, kamu mau nggak jadi pacar aku? ❤️
+        </div>
+
+        <p>
+        Aku nggak bisa janji semuanya bakal selalu indah. Tapi aku mau coba jalanin semuanya sama kamu, saling ngerti, saling jaga, dan tentunya saling percaya.
+        </p>
+
+        <p>
+        Kalau kamu mau, mungkin ini bisa jadi awal dari cerita kita yang baru.
+        </p>
+
+        <p>
+        Dan kalaupun jawabanmu berbeda, nggak apa-apa. Setidaknya kali ini aku sudah berani menyampaikan apa yang selama ini aku rasakan.
+        </p>
+
+        <p class="signature">
+        Dari seseorang yang pernah menemukan kenyamanan lewat suara kamu di telepon. ❤️
+        </p>
+
+        <div class="buttons">
+            <button class="yes" onclick="answerYes()">
+                Iya, aku mau ❤️
+            </button>
+
+            <button class="no" onclick="answerNo()">
+                Maaf, belum bisa
+            </button>
+        </div>
+
+        <div id="result" class="result"></div>
+
+    </section>
+
+    <p class="footer">Dibuat dengan sepenuh hati ❤️</p>
+</main>
+
+<script>
+function openLetter() {
+    document.getElementById("letter").classList.add("show");
+    document.getElementById("envelope").hidden = true;
+    document.getElementById("hint").hidden = true;
+}
+
+function answerYes() {
+    document.getElementById("result").innerHTML =
+    "Makasih, Selpi. ❤️ Aku senang kamu mau mencoba jalanin ini bareng aku. Semoga kita bisa saling jaga dan saling percaya.";
+
+    for (let i = 0; i < 35; i++) {
+        makeHeart();
+    }
+}
+
+function answerNo() {
+    document.getElementById("result").innerHTML =
+    "Nggak apa-apa, Selpi. Makasih sudah jujur. Aku tetap menghargai jawabanmu. ❤️";
+}
+
+function makeHeart() {
+    const heart = document.createElement("span");
+
+    heart.className = "heart";
+    heart.textContent = "♥";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (14 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (3 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 7500);
+}
+
+setInterval(makeHeart, 850);
+</script>
+
+</body>
+</html>
